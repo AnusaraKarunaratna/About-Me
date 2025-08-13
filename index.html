@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Anusara Karunarathna | Portfolio</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome for Social Icons -->
+<script src="https://kit.fontawesome.com/your-fontawesome-kit.js" crossorigin="anonymous"></script>
+
+<style>
+  * {margin: 0; padding: 0; box-sizing: border-box;}
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #0f0f0f;
+    color: #f5f5f5;
+    overflow-x: hidden;
+  }
+
+  /* Navbar */
+  nav {
+    background: rgba(15, 15, 15, 0.7);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    padding: 14px 8%;
+  }
+  .logo {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+  }
+  nav ul li a {
+    font-family: 'Poppins', sans-serif;
+    color: #f5f5f5;
+    text-decoration: none;
+    font-weight: 500;
+    position: relative;
+    transition: color 0.3s ease;
+  }
+  nav ul li a::after {
+    content: "";
+    position: absolute;
+    left: 0; bottom: -4px;
+    width: 0%;
+    height: 2px;
+    background: #00ffae;
+    transition: width 0.3s ease;
+  }
+  nav ul li a:hover::after { width: 100%; }
+  nav ul li a:hover { color: #00ffae; }
+  .portfolio-btn {
+    background: #222;
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid #555;
+    transition: transform 0.3s ease, background 0.3s ease;
+  }
+  .portfolio-btn:hover { background: #333; transform: scale(1.05); }
+
+  /* Mobile Menu */
+  .menu-toggle { display: none; flex-direction: column; cursor: pointer; }
+  .menu-toggle span {
+    height: 3px; width: 25px; background: #fff; margin: 4px 0;
+    border-radius: 3px; transition: 0.3s;
+  }
+  @media (max-width: 768px) {
+    nav ul {
+      display: none;
+      position: absolute;
+      top: 60px; right: 8%;
+      background: rgba(15, 15, 15, 0.95);
+      backdrop-filter: blur(10px);
+      flex-direction: column;
+      width: 200px;
+      padding: 15px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    nav ul.show { display: flex; }
+    .menu-toggle { display: flex; }
+  }
+
+  /* Sections */
+  section {
+    display: none;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+    max-width: 900px;
+    margin: 90px auto 40px;
+    padding: 20px;
+  }
+  section.active { display: block; opacity: 1; }
+
+  /* Hero */
+  .hero { border-radius: 15px; overflow: hidden; }
+  .cover-wrapper { position: relative; }
+  .cover-image {
+    height: 200px;
+    background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+    filter: grayscale(100%) brightness(0.65);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .profile-img {
+    width: 120px; height: 120px; border-radius: 50%;
+    border: 4px solid #0f0f0f;
+    position: absolute; bottom: -60px; left: 20px;
+    object-fit: cover;
+  }
+  .profile-info { padding: 80px 20px 20px; }
+  .name { font-family: 'Poppins', sans-serif; font-size: 1.8rem; font-weight: 700; color: #fff; }
+  .username { font-size: 1rem; color: #bbb; margin-bottom: 10px; }
+  .roles { font-size: 1.1rem; margin-bottom: 8px; color: #ddd; }
+  .caption {
+    font-style: italic; color: #ccc; background: rgba(255,255,255,0.05);
+    padding: 8px 12px; border-radius: 8px; display: inline-block;
+    margin-top: 5px; font-size: 0.95rem;
+  }
+  .interests-boxes {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px;
+  }
+  .interest-item {
+    background: rgba(255,255,255,0.05); padding: 8px 14px; border-radius: 8px;
+    font-size: 0.9rem; color: #eee; transition: background 0.3s, transform 0.3s;
+  }
+  .interest-item:hover { background: rgba(255,255,255,0.1); transform: translateY(-2px); }
+
+  /* Headings & Cards */
+  h2 {
+    margin-bottom: 20px; color: #fff; font-weight: 700;
+    font-size: 2rem; letter-spacing: 0.05em;
+    font-family: 'Poppins', sans-serif;
+  }
+  .card {
+    background: rgba(255,255,255,0.05); padding: 30px; border-radius: 15px;
+    margin-bottom: 20px; border: 1px solid rgba(255,255,255,0.1);
+    font-size: 1.1rem; line-height: 1.6; color: #ddd;
+  }
+  .card:hover { background: rgba(255,255,255,0.08); }
+
+  /* Education logos */
+  .edu-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+  .edu-card img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    background: #fff;
+    padding: 5px;
+    border-radius: 8px;
+  }
+  .contact-list a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  font-size: 1rem;
+  padding: 8px 0;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  transition: color 0.3s ease;
+}
+.contact-list a i {
+  font-size: 1.4rem;
+  width: 25px;
+  text-align: center;
+}
+.contact-list a:hover {
+  color: #00ffae;
+}
+
+  .edu-text h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+  }
+  .edu-text span {
+    font-size: 0.9rem;
+    color: #bbb;
+  }
+
+  /* Social Icons */
+  .social-icons {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+  }
+  .social-icons a {
+    color: #fff;
+    font-size: 1.4rem;
+    transition: color 0.3s;
+  }
+  .social-icons a:hover {
+    color: #00ffae;
+  }
+
+  .skills-card {
+  padding: 20px;
+}
+
+.skills-title {
+  text-align: center;
+  margin-bottom: 15px;
+  font-size: 1.6rem;
+  letter-spacing: 1px;
+  color: #fff;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  padding-bottom: 8px;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+.skills-grid .interest-item {
+  background: rgba(255,255,255,0.05);
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: #eee;
+  transition: background 0.3s, transform 0.2s;
+  text-align: center;
+}
+
+.skills-grid .interest-item:hover {
+  background: rgba(255,255,255,0.12);
+  transform: translateY(-3px) scale(1.03);
+}
+
+
+  footer {
+    background: #111; padding: 30px 10%; text-align: center;
+    color: #777; font-size: 0.9rem; margin-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+
+/* ============================
+   Life in Numbers — Premium Monochrome UI
+   (glassmorphism, depth, sheen, ripple)
+   ============================ */
+
+:root {
+  --ln-fg: #ffffff;
+  --ln-fg-soft: #e8e8e8;
+  --ln-muted: #bdbdbd;
+  --ln-dim: #8f8f8f;
+  --ln-line: rgba(255,255,255,0.12);
+  --ln-glass: rgba(255,255,255,0.05);
+  --ln-glass-strong: rgba(255,255,255,0.08);
+  --ln-shadow: rgba(0,0,0,0.35);
+  --ln-inner: rgba(255,255,255,0.06);
+}
+
+.life-numbers {
+  margin-top: 22px;
+  padding: 22px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+  border: 1px solid var(--ln-line);
+  box-shadow:
+    0 10px 30px var(--ln-shadow),
+    inset 0 1px 0 rgba(255,255,255,0.05);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  position: relative;
+  overflow: hidden;
+}
+
+/* soft vignette edges */
+.life-numbers::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: radial-gradient(60% 60% at 50% 0%,
+    rgba(255,255,255,0.08), transparent 60%);
+  pointer-events: none;
+}
+
+/* title */
+.life-numbers h3 {
+  color: var(--ln-fg);
+  font-size: 1.45rem;
+  font-weight: 800;
+  text-align: center;
+  letter-spacing: .02em;
+  margin-bottom: 18px;
+  position: relative;
+}
+
+/* subtle underline */
+.life-numbers h3::after {
+  content: "";
+  display: block;
+  width: 160px;
+  height: 1px;
+  margin: 10px auto 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+}
+
+/* layout */
+.ln-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  perspective: 900px; /* enables 3D feel on hover */
+}
+
+.ln-card {
+  background: linear-gradient(180deg, var(--ln-glass-strong), rgba(255,255,255,0.04));
+  border: 1px solid var(--ln-line);
+  border-radius: 14px;
+  padding: 14px 16px;
+  box-shadow:
+    0 10px 24px var(--ln-shadow),
+    inset 0 1px 0 rgba(255,255,255,0.06),
+    inset 0 -1px 0 rgba(0,0,0,0.15);
+  transform: translateZ(0);
+  transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease, background .35s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* glossy top edge */
+.ln-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,0.10), transparent 28%);
+  pointer-events: none;
+}
+
+/* sheen sweep on hover */
+.ln-card::after {
+  content: "";
+  position: absolute;
+  top: -120%;
+  left: -40%;
+  width: 60%;
+  height: 340%;
+  transform: rotate(25deg);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+  opacity: 0;
+  transition: opacity .35s ease;
+}
+
+.ln-card:hover {
+  transform: translateY(-4px) rotateX(2deg);
+  box-shadow:
+    0 16px 36px rgba(0,0,0,0.45),
+    inset 0 1px 0 rgba(255,255,255,0.08);
+  background: linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.05));
+}
+
+.ln-card:hover::after {
+  opacity: 1;
+  animation: ln-sheen 1.25s ease forwards;
+}
+
+@keyframes ln-sheen {
+  0%   { transform: translateX(-30%) rotate(25deg); opacity: .0; }
+  15%  { opacity: .5; }
+  100% { transform: translateX(220%) rotate(25deg); opacity: 0; }
+}
+
+/* small heading */
+.ln-label {
+  color: var(--ln-fg-soft);
+  font-size: .88rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* divider dot */
+.ln-label::after {
+  content: "";
+  flex: 1 1 auto;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.18), transparent);
+}
+
+/* the number */
+.ln-value {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-feature-settings: "tnum" 1, "ss01" 1;
+  color: var(--ln-fg);
+  font-weight: 900;
+  font-size: 1.55rem;
+  letter-spacing: .6px;
+  padding: 12px 12px;
+  border-radius: 10px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.06)),
+    radial-gradient(120% 140% at 0% 0%, rgba(255,255,255,0.10), transparent 60%);
+  border: 1px solid rgba(255,255,255,0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.25),
+    inset 0 -1px 0 rgba(0,0,0,0.25),
+    0 8px 20px var(--ln-shadow);
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  transition: transform .18s ease, background .25s ease, box-shadow .25s ease;
+}
+
+/* gentle lift on hover for the number itself */
+.ln-value:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.28),
+    inset 0 -1px 0 rgba(0,0,0,0.22),
+    0 12px 24px rgba(0,0,0,0.45);
+}
+
+/* change pulse + ripple when value updates (JS toggles .changed) */
+.ln-value.changed {
+  animation: ln-pop .25s ease;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.16), rgba(255,255,255,0.07)),
+    radial-gradient(120% 140% at 0% 0%, rgba(255,255,255,0.12), transparent 60%);
+}
+
+.ln-value.changed::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 0 rgba(255,255,255,0.35);
+  animation: ln-ripple .6s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes ln-pop {
+  0%   { transform: scale(1);   }
+  50%  { transform: scale(1.03);}
+  100% { transform: scale(1);   }
+}
+
+@keyframes ln-ripple {
+  0%   { box-shadow: 0 0 0 0 rgba(255,255,255,0.35); }
+  100% { box-shadow: 0 0 0 12px rgba(255,255,255,0); }
+}
+
+.ln-hint {
+  color: var(--ln-muted);
+  font-size: .78rem;
+  margin-top: 8px;
+}
+
+/* footnote */
+.ln-footnote {
+  color: #a6a6a6;
+  font-size: .82rem;
+  text-align: center;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(255,255,255,0.18);
+}
+
+/* focus ring for accessibility */
+.ln-card:focus-within,
+.ln-card:focus {
+  outline: none;
+  box-shadow:
+    0 0 0 2px rgba(255,255,255,0.18),
+    0 12px 24px rgba(0,0,0,0.5);
+}
+
+/* motion reduction */
+@media (prefers-reduced-motion: reduce) {
+  .ln-card,
+  .ln-card::after,
+  .ln-value,
+  .ln-value.changed {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* compact tweaks for small screens */
+@media (max-width: 420px) {
+  .life-numbers {
+    padding: 16px;
+  }
+  .ln-value {
+    font-size: 1.35rem;
+    min-height: 50px;
+  }
+  .life-numbers h3 {
+    font-size: 1.28rem;
+  }
+}
+
+
+
+  
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Anusara</div>
+  <div class="menu-toggle" id="menu-toggle">
+    <span></span><span></span><span></span>
+  </div>
+  <ul id="nav-links">
+    <li><a href="#" data-section="hero">Home</a></li>
+    <li><a href="#" data-section="about">About</a></li>
+    <li><a href="#" data-section="education">Education</a></li>
+    <li><a href="#" data-section="contact">Social</a></li>
+    <li><a href="https://anusara20220547.github.io/Portfolio/" target="_blank" class="portfolio-btn">Portfolio</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<section id="hero" class="hero active">
+  <div class="cover-wrapper">
+    <div class="cover-image"></div>
+    <img src="profile.jpg" alt="Profile" class="profile-img" />
+  </div>
+  <div class="profile-info">
+    <h1 class="name">Anusara Karunarathna</h1>
+    <p class="username">@anuwa_70</p>
+    <p class="roles">Software Engineering Undergraduate | Full Stack Developer | 🇱🇰 ☸️ </p>
+    <p class="caption">Good with a camera, bad in front of one : so, no posts.</p>
+    <div class="life-counter">
+  <div class="life-timer">
+  <!-- Life in Numbers (Privacy Mode) -->
+<div class="life-numbers">
+  <div class="ln-grid">
+    <div class="ln-card">
+  <div class="ln-label">Heartbeats</div>
+  <div class="ln-value" id="ln-heartbeats">—</div>
+</div>
+
+<div class="ln-card">
+  <div class="ln-label">Breaths Taken</div>
+  <div class="ln-value" id="ln-breaths">—</div>
+</div>
+
+<div class="ln-card">
+  <div class="ln-label">Trip with the Sun (Km)</div>
+  <div class="ln-value" id="ln-sun-distance">—</div>
+</div>
+
+
+</div>
+
+</div>
+
+</div>
+
+
+</div>
+
+  </div>
+</section>
+
+<!-- About -->
+<section id="about">
+  <h2>About Me</h2>
+  <div class="card">
+    I'm Anusara Karunarathna, a Software Engineering undergraduate at IIT, which is affiliated with the University of Westminster. I'm a full-stack developer who's passionate about building clean, functional, and modern web experiences. When I'm not deep into code, you can find me on the cricket field.
+  </div>
+
+  <!-- Skills & Interests -->
+  <div class="card skills-card">
+    <h2 class="skills-title">Skills & Interests – Mastered and Meme-Worthy</h2>
+    <div class="skills-grid">
+      <span class="interest-item">💻 Coding (Expert Level)</span>
+      <span class="interest-item">🏏 Sports (Semi-Pro Level)</span>
+      <span class="interest-item">💤 Sleeping (Grandmaster Level)</span>
+      <span class="interest-item">📷 Photography (Hobbyist Level)</span>
+      <span class="interest-item">🌐 Browsing (World-Class Stalker Level)</span>
+      <span class="interest-item">🍕 Food Tasting (Champion Level)</span>
+      <span class="interest-item">📱 Tech Trends (Early Adopter Level)</span>
+      <span class="interest-item">✈️ Traveling (Globe-Trotter Level)</span>
+      <span class="interest-item">🎮 Gaming (Tryhard Level)</span>
+      <span class="interest-item">🍿 Binge-Watching Series & Movies (Pro Level)</span>
+      <span class="interest-item">🛠 Debugging at 2 AM (Survivor Level)</span>
+    </div>
+  </div>
+</section>
+
+<!-- Education -->
+<section id="education">
+  <h2>Education</h2>
+  <div class="card edu-card">
+    <img src="iit1.png" alt="IIT Logo">
+    <img src="west.png" alt="University of Westminster Logo">
+    <div class="edu-text">
+      <h3>BEng (Hons) Software Engineering</h3>
+      <span>2022 - Present</span>
+      <p>Informatics Institute of Technology (IIT), affiliated with University of Westminster, UK.</p>
+    </div>
+  </div>
+
+  <div class="card edu-card">
+    <img src="ana.png" alt="Ananda College Logo">
+    <div class="edu-text">
+      <h3>Secondary Education</h3>
+      <span>Completed</span>
+      <p>Studied at Ananda College, Colombo, Sri Lanka.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Font Awesome CDN in <head> -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- Font Awesome CDN -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<section id="contact">
+  <h2> Digital Space</h2>
+  <div class="card contact-list">
+    <a href="https://www.instagram.com/anuwa_70/" target="_blank">
+      <i class="fab fa-instagram"></i> www.instagram.com/anuwa_70
+    </a>
+    <a href="https://web.facebook.com/people/Anusara-Karunarathna/100082082374317/?_rdc=1&_rdr#" target="_blank">
+      <i class="fab fa-facebook"></i> facebook.com/Anusara-Karunarathna
+    </a>
+    <a href="https://www.linkedin.com/in/anusara-karunaratna-359443222/" target="_blank">
+      <i class="fab fa-linkedin"></i> www.linkedin.com/in/anusara-karunaratna
+    </a>
+    <a href="https://x.com/anusara_70?s=21" target="_blank">
+      <i class="fab fa-x-twitter"></i> https://x.com/anusara_70?s=21
+    </a>
+    <a href="https://github.com/AnusaraKarunaratna" target="_blank">
+      <i class="fab fa-github"></i> https://github.com/AnusaraKarunaratna
+    </a>
+    <a href="https://anusara20220547.github.io/Portfolio/" target="_blank">
+      <i class="fas fa-globe"></i> https://anusara20220547.github.io/Portfolio
+    </a>
+    <a href="mailto:anusarakarunaratna@gmail.com">
+      <i class="fas fa-envelope"></i> anusarakarunaratna@gmail.com
+    </a>
+    <a href="https://www.youtube.com/@anuwa_70" target="_blank">
+      <i class="fab fa-youtube"></i> https://www.youtube.com/@anuwa_70
+    </a>
+    <a href="http://threads.com/@anuwa_70?xmt=AQF0DnfFMUICiSAUkrICqxx3_wU_QJSf7LFXFau7aI50U2U" target="_blank">
+      <i class="fab fa-threads"></i> http://threads.com/@anuwa_70
+    </a>
+  </div>
+</section>
+
+
+
+<footer>
+  <p>© <span id="year"></span> Anusara Karunarathna. All rights reserved.</p>
+</footer>
+
+<script>
+// =======================
+// Life in Numbers Config
+// =======================
+
+const BIRTHDAY = new Date("2005-07-29T00:00:00");
+
+const AVG_HEART_RATE_BPM  = 72;    
+const AVG_BREATHS_PER_MIN = 16;    
+const AVG_LINES_PER_DAY   = 120;   
+const AVG_COFFEE_PER_DAY  = 1.2;   
+const EARTH_ORBITAL_SPEED_KM_S = 29.78;
+
+const fmtInt = n => n.toLocaleString();
+const fmtKm  = n => `${n.toLocaleString()} km`;
+
+function secondsSince(date) {
+  return Math.floor((Date.now() - date.getTime()) / 1000);
+}
+function daysSince(date) {
+  return Math.floor((Date.now() - date.getTime()) / (1000 * 60 * 60 * 24));
+}
+function updateEl(id, text) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = text;
+}
+
+// Only update other metrics every second
+function updateLifeInNumbers() {
+  const secs = secondsSince(BIRTHDAY);
+  const days = daysSince(BIRTHDAY);
+
+  updateEl('ln-heartbeats', fmtInt(Math.floor(secs * (AVG_HEART_RATE_BPM / 60))));
+  updateEl('ln-breaths', fmtInt(Math.floor(secs * (AVG_BREATHS_PER_MIN / 60))));
+  updateEl('ln-loc', fmtInt(Math.floor(days * AVG_LINES_PER_DAY)));
+  updateEl('ln-coffee', fmtInt(Math.floor(days * AVG_COFFEE_PER_DAY)));
+}
+
+// Set "Journey with the Sun" only once
+function setSunDistance() {
+  const secs = secondsSince(BIRTHDAY);
+  let sunKm = Math.floor(EARTH_ORBITAL_SPEED_KM_S * secs);
+  sunKm = Math.floor(sunKm / 1000) * 10; // remove last 3 digits
+  updateEl('ln-sun-distance', fmtInt(sunKm));
+}
+
+
+setSunDistance(); // Static value
+setInterval(updateLifeInNumbers, 1000);
+updateLifeInNumbers();
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const menuToggle = document.getElementById("menu-toggle");
+  const navLinks = document.getElementById("nav-links");
+  const sections = document.querySelectorAll("section");
+
+  // Toggle mobile menu
+  menuToggle.addEventListener("click", function () {
+    navLinks.classList.toggle("show");
+  });
+
+  // Handle link clicks
+  navLinks.querySelectorAll("a[data-section]").forEach(link => {
+    link.addEventListener("click", e => {
+      e.preventDefault(); // stop default jump
+      const targetId = link.getAttribute("data-section");
+
+      // Hide all sections
+      sections.forEach(sec => sec.classList.remove("active"));
+
+      // Show the target section
+      const targetSection = document.getElementById(targetId);
+      if (targetSection) {
+        targetSection.classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      // Close mobile menu after click
+      navLinks.classList.remove("show");
+    });
+  });
+});
+</script>
